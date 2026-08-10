@@ -1,0 +1,20 @@
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Free Up Disk Space
+        run: |
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /opt/ghc
+          sudo rm -rf "/usr/local/share/boost"
+          sudo rm -rf "$AGENT_TOOLSDIRECTORY"
+          sudo docker image prune --all --force
+      - uses: actions/checkout@v4
+      jobs:
+  build:
+    runs-on: ubuntu-16gb # Replace with your custom larger runner label name
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Running on a larger machine"
+
+      
